@@ -58,6 +58,8 @@ jobs:
       - name: Run web app for DAST
         run: |
           docker run -d --name webapp -p 8080:8080 devsecops-app:test sleep 3
+          docker ps
+          curl -I http://localhost:8080
 
       - name: Run OWASP ZAP DAST scan
         uses: zaproxy/action-baseline@v0.14.0
