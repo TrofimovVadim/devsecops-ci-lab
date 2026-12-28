@@ -54,4 +54,13 @@ jobs:
           image-ref: 'devsecops-app:test'
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
-          
+
+      - name: Run web app for DAST
+        run: |
+          docker run -d --name webapp -p 8080:8080 devsecops-app:test sleep 3
+
+      - name: Run OWASP ZAP DAST scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'http://localhost:8080'
+          fail_action: false
